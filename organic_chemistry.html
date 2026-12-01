@@ -1,0 +1,603 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Chemistry Arena — KAAF</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-subject="organic_chemistry">
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">⚔️ KAAF Exam Arena</a>
+  <a class="nav-back visible" href="index.html">← Lobby</a>
+</nav>
+<div class="container">
+
+  <div class="subj-header">
+    <div class="subj-hdr-icon">⚗️</div>
+    <div>
+      <div class="subj-hdr-title" style="color:#f97316">Organic Chemistry</div>
+      <div class="subj-hdr-sub">KSP 102 · Naming + Alkanes/Alkenes + Alcohols &amp; Phenols (Mr. Otabil) · Exam: Tuesday 11 Aug</div>
+      <span class="subj-hdr-badge" style="background:rgba(249,115,22,0.15);color:#fb923c">⚠️ Naming alkenes/alkynes + alcohols/phenols + reactions · SUB-OBJECTIVE: type exact IUPAC (1 typo can fail)</span>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">🎮</span><span class="m-name">Practice</span><span class="m-desc">Chill drills</span></button>
+    <button class="mode-btn speed" onclick="startMode('speed', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⏱️</span><span class="m-name">Speed Run</span><span class="m-desc">20 Qs combo</span></button>
+    <button class="mode-btn arena" onclick="startMode('arena', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">⚔️</span><span class="m-name">Arena</span><span class="m-desc">30 Qs · 5 lives</span></button>
+    <button class="mode-btn boss" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})"><span class="m-icon">👹</span><span class="m-name">Boss Fight</span><span class="m-desc">Full bank · exam mode</span></button>
+  </div>
+
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tabRules')">📖 Naming Rules</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabAlcohols')">🍷 Alcohols &amp; Phenols</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabReactions')">⚡ Reactions</button>
+    <button class="tab-btn" onclick="switchTab(this,'tabFlash')">🃏 Flashcards</button>
+    <button class="tab-btn" data-tab="tabQuiz" onclick="switchTab(this,'tabQuiz')">🎯 Naming Arena</button>
+  </div>
+
+  <!-- RULES -->
+  <div class="tab-pane active" id="tabRules">
+
+    <div class="note-card">
+      <h3>⚗️ THE MASTER PATTERN — Every Organic Name</h3>
+      <div class="hl"><strong>PREFIX + LOCANT + PARENT + SUFFIX</strong><br>
+      PREFIX = substituents attached (e.g. 2-chloro-, 5-methyl-)<br>
+      LOCANT = carbon-chain numbers pinning down WHERE<br>
+      PARENT = how many carbons in the main chain<br>
+      SUFFIX = main functional group (-ane, -ene, -ol, etc.)</div>
+      <p>Four questions every time: <em>How many carbons in the longest chain? What's attached, and where? What functional group? In what order do I write it?</em></p>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Parent Chain Roots — MEMORISE</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>#C</th><th>Root</th><th>Alkane</th><th>Alkene</th><th>Alkyne</th><th>Cycloalkane</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>meth</td><td>methane</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>2</td><td>eth</td><td>ethane</td><td>ethene</td><td>ethyne</td><td>—</td></tr>
+          <tr><td>3</td><td>prop</td><td>propane</td><td>propene</td><td>propyne</td><td>cyclopropane</td></tr>
+          <tr><td>4</td><td>but</td><td>butane</td><td>butene</td><td>butyne</td><td>cyclobutane</td></tr>
+          <tr><td>5</td><td>pent</td><td>pentane</td><td>pentene</td><td>pentyne</td><td>cyclopentane</td></tr>
+          <tr><td>6</td><td>hex</td><td>hexane</td><td>hexene</td><td>hexyne</td><td>cyclohexane</td></tr>
+          <tr><td>7</td><td>hept</td><td>heptane</td><td>heptene</td><td>heptyne</td><td>cycloheptane</td></tr>
+          <tr><td>8</td><td>oct</td><td>octane</td><td>octene</td><td>octyne</td><td>cyclooctane</td></tr>
+          <tr><td>9</td><td>non</td><td>nonane</td><td>nonene</td><td>nonyne</td><td>—</td></tr>
+          <tr><td>10</td><td>dec</td><td>decane</td><td>decene</td><td>decyne</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl-warn">Memory hook: <strong>Meth-Eth-Prop-But</strong> — just drill it. From 5 up, use the geometry roots: pent=pentagon, hex=hexagon, oct=octagon, dec=decade.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkane Naming — 4 Steps</h3>
+      <ol>
+        <li><strong>Find the LONGEST continuous carbon chain</strong> (it can bend/zig-zag). If two chains tie, pick the one with MORE substituents.</li>
+        <li><strong>Number from the END</strong> that gives the FIRST substituent the LOWEST locant. Tie-break: lowest set at 2nd substituent, then alphabetically.</li>
+        <li><strong>Name every substituent</strong>: alkyl group = parent alkane minus "-ane" + "-yl" (methyl, ethyl, propyl…). Two identical = di-, three = tri-.</li>
+        <li><strong>Assemble alphabetically</strong>: ignore di-/tri-/tetra- when alphabetising. BUT count "iso-" (isopropyl → "i"). No spaces — commas between numbers, hyphens between numbers and letters.</li>
+      </ol>
+      <div class="hl-green">Example: 8C chain + methyl@C2 + ethyl@C5 + methyl@C6 → <strong>5-ethyl-2,6-dimethyloctane</strong> (ethyl before methyl alphabetically)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyl Groups (Substituent Names)</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Group</th><th>IUPAC Name</th><th>Abbreviation</th></tr></thead>
+        <tbody>
+          <tr><td>CH₃–</td><td>methyl</td><td>Me</td></tr>
+          <tr><td>CH₃CH₂–</td><td>ethyl</td><td>Et</td></tr>
+          <tr><td>CH₃CH₂CH₂–</td><td>n-propyl</td><td>n-Pr</td></tr>
+          <tr><td>(CH₃)₂CH–</td><td>isopropyl</td><td>i-Pr</td></tr>
+          <tr><td>CH₃CH₂CH₂CH₂–</td><td>n-butyl</td><td>n-Bu</td></tr>
+          <tr><td>(CH₃)₂CHCH₂–</td><td>isobutyl</td><td>i-Bu</td></tr>
+          <tr><td>CH₃CH₂CH(CH₃)–</td><td>sec-butyl</td><td>s-Bu</td></tr>
+          <tr><td>(CH₃)₃C–</td><td>tert-butyl</td><td>t-Bu</td></tr>
+          <tr><td>C₆H₅–</td><td>phenyl</td><td>Ph</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkene Naming — Extra Rules</h3>
+      <ul>
+        <li>Change suffix: "-ane" → <strong>"-ene"</strong> (hexane → hexene)</li>
+        <li><strong>RULE 1:</strong> Number so the C=C double bond gets the LOWEST locant (overrides substituent rule)</li>
+        <li><strong>RULE 2:</strong> Write the LOWER-numbered carbon of the double bond before "-ene" (2-hexene = bond between C2–C3)</li>
+        <li><strong>RULE 3:</strong> Parent chain MUST contain the double bond even if a longer chain exists</li>
+        <li><strong>Diene:</strong> Two C=C bonds → "-adiene" (1,3-butadiene)</li>
+      </ul>
+      <div class="hl-green">Examples: 2-ethyl-1-pentene | 2-methyl-1,3-butadiene (common name: <em>isoprene</em>)</div>
+      <div class="t-wrap"><table>
+        <thead><tr><th>IUPAC</th><th>Common Name</th></tr></thead>
+        <tbody>
+          <tr><td>ethene</td><td>Ethylene</td></tr>
+          <tr><td>propene</td><td>Propylene</td></tr>
+          <tr><td>2-methylpropene</td><td>Isobutylene</td></tr>
+          <tr><td>2-methyl-1,3-butadiene</td><td>Isoprene</td></tr>
+          <tr><td>CH₂=CH– (ethenyl)</td><td>vinyl group</td></tr>
+          <tr><td>CH₂=CHCH₂– (prop-2-en-1-yl)</td><td>allyl group</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyne Naming</h3>
+      <ul>
+        <li>Contains a C≡C triple bond. Suffix: <strong>"-yne"</strong></li>
+        <li>Same rules as alkenes: number chain from end nearest triple bond</li>
+        <li>Examples: ethyne (acetylene), propyne, but-1-yne, but-2-yne</li>
+        <li>When both C=C and C≡C in one molecule: "-en-yne" (ene before yne, lower locant set wins)</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Cis/Trans and E/Z Nomenclature</h3>
+      <p><strong>Cis:</strong> two SIMILAR groups on the SAME side of the double bond.<br>
+      <strong>Trans:</strong> two similar groups on OPPOSITE sides.<br>
+      ⚠️ Only works cleanly when each alkene carbon has ONE H + ONE other group.</p>
+      <hr style="border-color:var(--border);margin:0.7rem 0">
+      <p><strong>E/Z (CIP Rules)</strong> — works for ANY alkene:</p>
+      <ol>
+        <li>Assign priority to each group on each double-bond carbon: higher atomic number = higher priority (Br &gt; Cl &gt; O &gt; N &gt; C &gt; H)</li>
+        <li>If tied, look one bond further out</li>
+        <li><strong>Z (zusammen = "same"):</strong> two HIGH-priority groups on the SAME side</li>
+        <li><strong>E (entgegen = "opposite"):</strong> two HIGH-priority groups on OPPOSITE sides</li>
+      </ol>
+      <div class="hl-warn">⚠️ Z ≠ cis and E ≠ trans — they often match but not always.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkyl Halide Naming</h3>
+      <ul>
+        <li>Halogens are named as substituents: fluoro-, chloro-, bromo-, iodo-</li>
+        <li>Treated exactly like alkyl groups — no special priority</li>
+        <li>Number from whichever end gives the FIRST substituent the lowest locant (halogen vs alkyl compete equally)</li>
+      </ul>
+      <div class="hl-green">Example: 7C chain + Cl@C2 + methyl@C5 → <strong>2-chloro-5-methylheptane</strong> (chloro before methyl alphabetically)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Cycloalkane Naming</h3>
+      <ul>
+        <li>Add "cyclo-" before the parent: cyclopropane, cyclobutane, cyclopentane, cyclohexane…</li>
+        <li>One substituent → no locant needed: <strong>methylcyclohexane</strong></li>
+        <li>Two+ substituents → number around ring giving alphabetically-first substituent the lower number</li>
+        <li>Ring vs. chain: MORE carbons = parent. 6-ring + 4C chain → butylcyclohexane. 4-ring + 6C chain → 1-cyclobutylhexane.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Alkene Stability Order</h3>
+      <p><strong>More substituted = MORE STABLE</strong> (more alkyl groups around the C=C)</p>
+      <div class="hl">Stability: tetrasubstituted &gt; trisubstituted &gt; disubstituted (trans) &gt; disubstituted (cis) &gt; monosubstituted &gt; unsubstituted (ethylene)</div>
+      <p><strong>Heat of hydrogenation:</strong> More stable alkene → LESS heat released. Less stable → MORE heat. Trans-2-butene releases ~5 kJ/mol LESS than cis-2-butene on hydrogenation to butane.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>⚗️ Common Mistakes Checklist</h3>
+      <ul>
+        <li>❌ Space in name: "2 methyl hexane" — ✅ "2-methylhexane" (one word)</li>
+        <li>❌ Comma between number and letter: "2-3-dimethyl" — ✅ "2,3-dimethyl"</li>
+        <li>❌ Choosing chain that doesn't contain double bond for alkenes</li>
+        <li>❌ Numbering for lowest SUM instead of lowest set digit-by-digit</li>
+        <li>❌ Halogen getting C1 automatically — halogens compete equally with alkyl groups</li>
+        <li>❌ Counting di-/tri- when alphabetising (don't count); but DO count "iso-"</li>
+        <li>❌ Forgetting to write heteroatom H's in skeletal structures (C–H hidden; O–H must be drawn)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ALCOHOLS & PHENOLS (from ALCOHOLS & PHENOLS.pdf · Mr. Otabil · KSP 102) -->
+  <div class="tab-pane" id="tabAlcohols">
+
+    <div class="hl" style="margin-bottom:1rem">From your lecture: <strong>ALCOHOLS &amp; PHENOLS</strong> (KSP 102 · Mr. Otabil). Alcohols = OH on saturated C; Phenols = OH on benzene ring.</div>
+
+    <div class="note-card">
+      <h3>🍷 What Are Alcohols &amp; Phenols?</h3>
+      <ul>
+        <li><strong>Alcohols:</strong> OH group connected to a <em>saturated</em> carbon (alkyl group R–OH). Important solvents &amp; synthesis intermediates.</li>
+        <li><strong>Phenols:</strong> OH group connected to a carbon in a <em>benzene ring</em> (Ar–OH). Parent compound: phenol, C₆H₅OH.</li>
+        <li>Both can be viewed as organic derivatives of <strong>water</strong> (H–OH → R–OH or Ar–OH). Common functional group: <strong>hydroxyl (–OH)</strong>.</li>
+      </ul>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Name</th><th>Formula</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Methanol (methyl alcohol)</td><td>CH₃OH</td><td>Solvent, fuel additive; produced in large quantities</td></tr>
+          <tr><td>Ethanol (ethyl alcohol)</td><td>CH₃CH₂OH</td><td>Solvent, fuel, beverage</td></tr>
+          <tr><td>Phenol (“phenyl alcohol”)</td><td>C₆H₅OH</td><td>Names the whole phenol class</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Classification of Alcohols (1° / 2° / 3°)</h3>
+      <p>Class depends on how many alkyl groups are bonded to the <strong>carbinol carbon</strong> (the C that carries the –OH):</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Class</th><th>Alkyl groups on carbinol C</th><th>General form</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary (1°)</strong></td><td>1 alkyl group</td><td>R–CH₂OH</td></tr>
+          <tr><td><strong>Secondary (2°)</strong></td><td>2 alkyl groups</td><td>R₂CHOH</td></tr>
+          <tr><td><strong>Tertiary (3°)</strong></td><td>3 alkyl groups</td><td>R₃COH</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hl-warn">Carbinol carbon = the carbon atom bearing the OH. Count alkyl groups on <em>that</em> carbon only.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Naming Alcohols — Common &amp; IUPAC</h3>
+      <p><strong>Common names:</strong> alkyl group + “alcohol” → methyl alcohol, ethyl alcohol, isopropyl alcohol.</p>
+      <p><strong>IUPAC rules:</strong></p>
+      <ol>
+        <li>Select the longest continuous chain that <strong>contains the –OH</strong>. Drop –e of the parent alkane → add suffix <strong>–ol</strong> (ethane → ethanol).</li>
+        <li>Number the chain so –OH gets the <strong>lowest possible number</strong>.</li>
+        <li>Name side chains alphabetically with locants. The OH position is given (often at the end of the name in older style, or as a locant before -ol).</li>
+        <li><strong>Cyclic alcohols:</strong> numbering always starts at the carbon bearing the –OH (that carbon is C1).</li>
+        <li>If both –OH and C=C / C≡C are present: <strong>–OH wins</strong> the lower number. Include both the hydroxyl and the unsaturation in the name if possible.</li>
+        <li><strong>Two OH groups:</strong> parent + <strong>-diol</strong>. <strong>Three:</strong> <strong>-triol</strong>. Two OH on adjacent carbons = <strong>1,2-glycols</strong>. More than three OH → <strong>polyols</strong>.</li>
+      </ol>
+      <div class="hl-green">Examples: methanol, ethanol, 2-propanol (isopropyl alcohol), cyclohexanol, ethane-1,2-diol (ethylene glycol)</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Naming Phenols</h3>
+      <ul>
+        <li>Generally named as derivatives of the parent <strong>phenol</strong>.</li>
+        <li>Important hydroxy-substituted phenols also have common names (e.g. catechol, resorcinol, hydroquinone, cresols — know lecturer’s list if given).</li>
+        <li>Substituted phenols: number ring positions; OH of phenol is position 1 when used as parent.</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Physical Properties</h3>
+      <ul>
+        <li>Simplest alcohol (methanol) is liquid at room temperature. <strong>Lower alcohols are completely miscible with water.</strong></li>
+        <li>As carbon chain grows → water solubility <strong>decreases</strong> (nonpolar alkyl dominates).</li>
+        <li>Boiling points ↑ with molecular weight; ↓ with branching (straight-chain isomers have more surface → higher b.p. than branched).</li>
+        <li><strong>Hydrogen bonding:</strong> δ+ H of one OH attracted to lone pair on O of another molecule → high b.p. vs alkanes; explains water solubility of lower alcohols.</li>
+        <li>Phenol: colorless crystalline low-melting solid, high b.p., moderately water-soluble.</li>
+      </ul>
+      <div class="hl">Key difference alcohol vs phenol physically/chemically stressed in lecture: <strong>acidity of phenols</strong>.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Acidity &amp; Basicity</h3>
+      <ul>
+        <li>Alcohols/phenols are <strong>weakly acidic and weakly basic</strong>.</li>
+        <li>Alcohols are weak Brønsted bases → protonated by strong acids → <strong>oxonium ions ROH₂⁺</strong>.</li>
+        <li>Can transfer a proton to water (very slightly) → H₃O⁺ + <strong>alkoxide RO⁻</strong> or <strong>phenoxide ArO⁻</strong>.</li>
+        <li>Simple alcohols ≈ as acidic as water. Alkyl groups make alcohol a <strong>weaker acid</strong>. Steric effects matter (solvation of alkoxide).</li>
+        <li><strong>Inductive effects:</strong> electron-withdrawing groups → stronger acid (stabilize RO⁻).</li>
+        <li><strong>Phenols are more acidic than alcohols</strong> because the <strong>phenoxide ion is resonance-stabilized</strong> — negative charge delocalized into the benzene ring. Cyclohexanol’s conjugate base cannot do this.</li>
+        <li><strong>Substituted phenols:</strong> e-withdrawing substituent → more acidic; e-donating → less acidic.</li>
+        <li><strong>Nitro-phenols:</strong> NO₂ at ortho/para → much stronger acids. <strong>2,4,6-trinitrophenol pKₐ ≈ 0.6</strong> (very strong acid for a phenol).</li>
+      </ul>
+      <div class="hl-warn">Exam hook: Why is phenol more acidic than cyclohexanol? → resonance stabilization of phenoxide.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Preparation of Alcohols</h3>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Method</th><th>What happens</th><th>Key rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. Hydration of alkenes</strong></td><td>H₂O + C=C with acid catalyst (H⁺)</td><td><strong>Markovnikov</strong> addition. Cannot make 1° alcohols this way except ethanol.</td></tr>
+          <tr><td><strong>B. Hydroboration–oxidation</strong></td><td>B₂H₆ then alkaline H₂O₂</td><td>Net anti-Markovnikov addition of H₂O across C=C</td></tr>
+          <tr><td><strong>C. Reduction of carbonyls</strong></td><td>Adds equivalent of H₂ to C=O</td><td>Carbonyl → alcohol (useful in synthesis)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Alcohols are central in synthesis: many compounds → alcohols, and the OH can be converted into many other functional groups.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Reactions of Alcohols — Two Sites</h3>
+      <p>Reactions occur either (1) at the carbon of the <strong>C–O</strong> bond, or (2) at the proton of the <strong>O–H</strong> bond.</p>
+      <p><strong>1. Dehydration → alkenes</strong> (loss of OH + H from neighboring C–H → π bond)</p>
+      <ul>
+        <li><strong>Acid-catalyzed:</strong> 3° alcohols dehydrate readily; 2° need harsh conditions (~75% H₂SO₄, 100°C); 1° need very harsh conditions (often impractical). Reactivity tracks carbocation stability.</li>
+        <li><strong>POCl₃ / pyridine:</strong> dehydrates 2° and 3° alcohols at low temperature.</li>
+      </ul>
+      <p><strong>2. Conversion to alkyl halides</strong></p>
+      <ul>
+        <li>OH replaced by Cl, Br, or I (not F from alcohols typically).</li>
+        <li>3° alcohols: HCl or HBr at low temperature.</li>
+        <li>1° (and often 2°): resistant to simple acid alone → use <strong>SOCl₂</strong> or <strong>PBr₃</strong> (SN2).</li>
+        <li>Rate with HX: <strong>3° &gt; 2° &gt; 1°</strong>.</li>
+      </ul>
+      <p><strong>3. Lucas test</strong> (distinguish 1° / 2° / 3° alcohols)</p>
+      <ul>
+        <li>Alcohol + conc. HCl + <strong>ZnCl₂</strong> (catalyst) at room temperature.</li>
+        <li>Alkyl chloride is insoluble → cloudiness, then layer separates.</li>
+        <li><strong>3°:</strong> almost immediately · <strong>2°:</strong> ~5 minutes · <strong>1°:</strong> no reaction under these conditions.</li>
+      </ul>
+      <p><strong>4. Oxidation</strong> (KMnO₄, CrO₃, Na₂Cr₂O₇, or selective reagents)</p>
+      <ul>
+        <li><strong>1° alcohols:</strong> → aldehyde with <strong>PCC</strong> (in CH₂Cl₂); stronger oxidants (KMnO₄, dichromate) often go all the way to <strong>carboxylic acid</strong>.</li>
+        <li><strong>2° alcohols:</strong> → ketone (e.g. Na₂Cr₂O₇ / acetic acid; PCC for sensitive alcohols).</li>
+        <li><strong>3° alcohols:</strong> generally do not oxidize easily (no H on carbinol C).</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🍷 Exam Checklist — Alcohols &amp; Phenols</h3>
+      <ul>
+        <li>Define alcohol vs phenol; classify 1°/2°/3°</li>
+        <li>IUPAC: -ol, OH lowest number, cyclic OH = C1, OH beats C=C for numbering</li>
+        <li>H-bonding → high b.p. + water solubility of lower alcohols</li>
+        <li>Phenol more acidic than alcohol (resonance of phenoxide)</li>
+        <li>Lucas test times; Markovnikov vs anti-Markovnikov prep</li>
+        <li>Dehydration ease: 3° &gt; 2° &gt; 1°; oxidation products of 1° vs 2°</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- REACTIONS -->
+  <div class="tab-pane" id="tabReactions">
+
+    <div class="note-card">
+      <h3>⚡ Reaction 1: Halogenation of Alkanes (Free Radical)</h3>
+      <p><strong>Equation:</strong> Alkane + X₂ → Alkyl halide + HX (light hν or heat required)</p>
+      <p>Example: CH₄ + Cl₂ → CH₃Cl + HCl</p>
+      <p><strong>3 Stages:</strong></p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Stage</th><th>What Happens</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Initiation</strong></td><td>Light splits Cl₂ into 2 Cl• radicals (homolytic cleavage)</td><td>Cl₂ → 2 Cl•</td></tr>
+          <tr><td><strong>Propagation</strong></td><td>Cl• abstracts H from alkane → HCl + carbon radical → carbon radical + Cl₂ → alkyl chloride + new Cl•</td><td>CH₄ + Cl• → •CH₃ + HCl; •CH₃ + Cl₂ → CH₃Cl + Cl•</td></tr>
+          <tr><td><strong>Termination</strong></td><td>Two radicals combine → stable molecule (chain ends)</td><td>2 Cl• → Cl₂; Cl• + •CH₃ → CH₃Cl</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Reaction 2: Combustion of Alkanes</h3>
+      <p>Alkane + O₂ → CO₂ + H₂O + <strong>heat</strong></p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Alkane</th><th>Balanced Equation</th></tr></thead>
+        <tbody>
+          <tr><td>Methane</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+          <tr><td>Ethane</td><td>2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O</td></tr>
+          <tr><td>Propane</td><td>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</td></tr>
+          <tr><td>Butane</td><td>2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O</td></tr>
+          <tr><td>Pentane</td><td>C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Reaction 3: Pyrolysis (Thermal Cracking)</h3>
+      <p><strong>Condition:</strong> 400–600°C, no other reagent</p>
+      <p><strong>Equation:</strong> Alkane → H₂ + smaller alkane + alkene</p>
+      <p>Industrial use: cracking petroleum to make ethene, propene (plastic feedstocks)</p>
+      <div class="hl-warn">This is the ONLY reaction of alkanes that doesn't require a halogen or oxygen.</div>
+    </div>
+
+    <div class="note-card">
+      <h3>⚡ Bonding Fundamentals</h3>
+      <p><strong>Predicted bonds</strong> = 8 − (valence electrons)</p>
+      <div class="t-wrap"><table>
+        <thead><tr><th>Atom</th><th>Valence e⁻</th><th>Bonds</th><th>Lone pairs</th></tr></thead>
+        <tbody>
+          <tr><td>C</td><td>4</td><td>4</td><td>0</td></tr>
+          <tr><td>N</td><td>5</td><td>3</td><td>1</td></tr>
+          <tr><td>O</td><td>6</td><td>2</td><td>2</td></tr>
+          <tr><td>F/Cl/Br/I</td><td>7</td><td>1</td><td>3</td></tr>
+          <tr><td>H</td><td>1</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Formal charge</strong> = valence e⁻ − lone pair e⁻ − ½(bonding e⁻)</p>
+    </div>
+
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="tab-pane" id="tabFlash">
+    <div class="fc-wrapper">
+      <div class="fc-counter" id="fcCounter">Card 1 of 25</div>
+      <div class="fc-scene" id="fcScene" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-tag">❓ Question — click to flip</div>
+            <div class="fc-q" id="fcQ">Loading…</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-tag">✅ Answer</div>
+            <div class="fc-a" id="fcA">Loading…</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <button class="btn btn-primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ (MCQ + Sub-Obj) -->
+  <div class="tab-pane" id="tabQuiz">
+    <div id="modeBanner">Pick a mode above — spelling is the final boss 😈</div>
+    <div id="gameHUD"></div>
+    <div class="hl-warn" style="margin-bottom:1rem">Only Organic Chemistry uses typed answers (sub-objective). Type the exact IUPAC name / reaction answer — one small spelling error can fail the item.</div>
+    <div class="quiz-wrap">
+      <div class="quiz-meta" id="qMeta">Ready</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qFill" style="width:0%"></div></div>
+      <div id="qCard"></div>
+      <div class="result-box" id="qResult">
+        <div class="result-score" id="resScore"></div>
+        <div class="result-msg" id="resMsg"></div>
+        <button class="btn btn-primary" onclick="startMode('practice', QUIZ, {subjectId:'organic_chemistry'})">🔄 Again</button>
+        <button class="btn" style="margin-left:0.5rem" onclick="startMode('boss', QUIZ, {subjectId:'organic_chemistry'})">👹 Boss</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<footer>From your Organic study guide + ALCOHOLS &amp; PHENOLS.pdf (Mr. Otabil) · <a href="index.html" style="color:#f97316">← Lobby</a></footer>
+<script src="js/engine.js"></script>
+<script>
+const FC = [
+  {q:"What is the IUPAC suffix for alkanes, alkenes, and alkynes?",a:"-ane (alkane), -ene (alkene), -yne (alkyne)"},
+  {q:"What is the IUPAC name for a 6-carbon straight-chain alkane?",a:"Hexane"},
+  {q:"Name this group: (CH₃)₂CH–",a:"Isopropyl (i-Pr)"},
+  {q:"Name this group: (CH₃)₃C–",a:"tert-butyl (t-Bu)"},
+  {q:"What does the locant in '2-hexene' indicate?",a:"The C=C double bond is between carbons 2 and 3"},
+  {q:"What is cis-2-butene vs trans-2-butene — which is MORE stable?",a:"trans-2-butene is more stable (less steric strain; substituents point away from each other)"},
+  {q:"What does Z mean in E/Z nomenclature?",a:"Z = zusammen = 'same' — two HIGH-priority groups on the SAME side"},
+  {q:"What does E mean in E/Z nomenclature?",a:"E = entgegen = 'opposite' — two HIGH-priority groups on OPPOSITE sides"},
+  {q:"What are the 3 stages of free-radical halogenation?",a:"Initiation → Propagation → Termination"},
+  {q:"What is the product of alkane combustion?",a:"CO₂ + H₂O + heat (energy)"},
+  {q:"What is pyrolysis and what does it produce?",a:"Thermal cracking (400–600°C): alkane → H₂ + smaller alkane + alkene"},
+  {q:"Two identical substituents need what prefix?",a:"di- (e.g. 2,2-dimethyl)"},
+  {q:"Does di-/tri- count when alphabetising substituents?",a:"NO. di-/tri-/tetra- are ignored. But 'iso' DOES count."},
+  {q:"What is the common name for 2-methyl-1,3-butadiene?",a:"Isoprene (building block of natural rubber)"},
+  {q:"What is the common name for ethene?",a:"Ethylene"},
+  {q:"What is the 'vinyl' group in IUPAC?",a:"Ethenyl (CH₂=CH–)"},
+  {q:"When a ring and a chain compete for 'parent', what wins?",a:"Whichever has MORE carbons becomes the parent"},
+  {q:"What is the formal charge formula?",a:"Formal charge = valence e⁻ − lone pair e⁻ − ½(bonding e⁻)"},
+  {q:"In alkene naming, what takes priority for numbering — double bond or substituents?",a:"The C=C double bond ALWAYS wins the numbering decision first"},
+  {q:"How many bonds does carbon always form?",a:"4 bonds (tetravalent)"},
+  {q:"What is 3-methylpentane's parent chain?",a:"Pentane (5 carbons); methyl substituent at C3"},
+  {q:"Name: CH₂=CHCH₂– in IUPAC",a:"Prop-2-en-1-yl (common name: allyl)"},
+  {q:"What halogen substituent names are used?",a:"fluoro-, chloro-, bromo-, iodo-"},
+  {q:"In skeletal structures, are O–H bonds hidden like C–H?",a:"NO. Only C–H bonds are hidden. Heteroatom hydrogens (–OH, –NH) must be drawn explicitly."},
+  {q:"What is the stability order for alkenes?",a:"tetrasubstituted > trisubstituted > disubstituted (trans) > disubstituted (cis) > monosubstituted > unsubstituted"},
+  // Alcohols & Phenols (Mr. Otabil lecture)
+  {q:"What is the difference between an alcohol and a phenol?",a:"Alcohol: OH on a saturated (alkyl) carbon. Phenol: OH attached to a benzene ring carbon."},
+  {q:"How are primary, secondary, and tertiary alcohols classified?",a:"By number of alkyl groups on the carbinol carbon (C bearing OH): 1°, 2°, 3° = 1, 2, or 3 alkyl groups."},
+  {q:"IUPAC suffix for alcohols? How is the chain numbered?",a:"Suffix -ol (drop -e of alkane). Number so OH gets the lowest possible locant."},
+  {q:"If a molecule has both OH and C=C, which gets the lower number?",a:"The –OH group takes preference over the double/triple bond for the lower number."},
+  {q:"Why do lower alcohols have high boiling points and dissolve in water?",a:"Hydrogen bonding: δ+ H of OH attracts lone pairs on O of another molecule or of water."},
+  {q:"Why are phenols more acidic than alcohols?",a:"Phenoxide ion is resonance-stabilized — negative charge delocalized into the benzene ring. Alkoxides cannot do this."},
+  {q:"What does the Lucas test distinguish, and what are the reagents?",a:"Distinguishes 1°/2°/3° alcohols. Reagents: conc. HCl + ZnCl₂ at room temperature."},
+  {q:"Lucas test times: 1° vs 2° vs 3°?",a:"3° almost immediate cloudiness; 2° ~5 minutes; 1° no reaction under Lucas conditions."},
+  {q:"Hydration of alkenes vs hydroboration–oxidation — regiochemistry?",a:"Acid hydration = Markovnikov. Hydroboration–oxidation = anti-Markovnikov addition of H₂O."},
+  {q:"Oxidation products: primary vs secondary alcohols?",a:"1° → aldehyde (PCC) or carboxylic acid (strong oxidant). 2° → ketone. 3° generally do not oxidize easily."},
+  {q:"Acid-catalyzed dehydration: which alcohols react most readily?",a:"Tertiary > secondary > primary (tracks carbocation stability). 1° often impractical."},
+  {q:"pKa of 2,4,6-trinitrophenol (picric acid) is about?",a:"≈ 0.6 — a very strong acid for a phenol (NO₂ groups stabilize phenoxide)."},
+];
+
+const QUIZ = [
+  // MCQ (Objective)
+  {type:"obj",q:"Which suffix indicates an alkene in IUPAC nomenclature?",opts:["–ane","–ene","–yne","–ol"],ans:1,why:"Alkanes end -ane (single bonds only). Alkenes end -ene (C=C). Alkynes end -yne (C≡C). Alcohols often -ol."},
+  {type:"obj",q:"The root 'hept-' refers to a main carbon chain of how many carbons?",opts:["6","7","8","9"],ans:1,why:"Carbon roots: meth1 eth2 prop3 but4 pent5 hex6 hept7 oct8 non9 dec10. Hept- = 7 carbons."},
+  {type:"obj",q:"What determines the PARENT chain in alkene naming?",opts:["The longest chain overall","The chain containing the C=C double bond","The chain with most alkyl groups","The chain with halogens"],ans:1,why:"For alkenes the parent chain MUST include the double bond — even if a longer chain without C=C exists."},
+  {type:"obj",q:"Which disubstituted alkene isomer is generally MORE stable?",opts:["Cis","Trans","Both are equal","Depends on temperature"],ans:1,why:"Trans is usually more stable than cis because bulky groups are farther apart → less steric strain."},
+  {type:"obj",q:"In E/Z nomenclature based on Cahn-Ingold-Prelog priority rules, 'Z' (zusammen) means:",opts:["High-priority groups on opposite sides","High-priority groups on the same side","Low-priority groups on opposite sides","Triple bond present"],ans:1,why:"Z = zusammen = “same side”: the two HIGH CIP-priority groups are on the same side of the double bond. E = opposite."},
+  {type:"obj",q:"What is the initial stage of free-radical halogenation of alkanes?",opts:["Propagation","Initiation","Termination","Elimination"],ans:1,why:"Free-radical halogenation order: Initiation (light splits X₂) → Propagation (chain) → Termination (radicals combine)."},
+  {type:"obj",q:"What reagent/condition is required to initiate halogenation of alkanes?",opts:["Water","Light (hν) or high heat","Sodium hydroxide","Acid catalyst"],ans:1,why:"Need light (hν) or heat to homolytically split Cl₂/Br₂ into radicals that start the chain."},
+  {type:"obj",q:"The multiplying prefix used for 3 identical substituents is:",opts:["di-","tri-","tetra-","penta-"],ans:1,why:"Multiplying prefixes: di- (2), tri- (3), tetra- (4). They do NOT count when alphabetising names."},
+  {type:"obj",q:"When alphabetising substituents, which prefix IS included in the alphabetical order?",opts:["di-","tri-","iso-","sec-"],ans:2,why:"Ignore di-/tri-/tetra- when alphabetising, but iso- COUNTS (isopropyl sorts under I)."},
+  {type:"obj",q:"Complete combustion of methane yields which products?",opts:["CO + H₂","CO₂ + H₂O","C + H₂O","CH₃OH + H₂"],ans:1,why:"Complete combustion of hydrocarbons → CO₂ + H₂O + heat. Incomplete can make CO or soot."},
+  {type:"obj",q:"An alkane containing 4 carbons in its parent chain is named:",opts:["Propane","Butane","Pentane","Ethane"],ans:1,why:"4-carbon straight alkane = butane (but- root + -ane)."},
+  {type:"obj",q:"The alkyl group (CH₃)₃C– is named:",opts:["Isopropyl","sec-butyl","tert-butyl","n-butyl"],ans:2,why:"(CH₃)₃C– is tert-butyl (t-Bu): central C bonded to three methyls."},
+  {type:"obj",q:"In a cycloalkane with only ONE substituent, is a locant number required?",opts:["Yes, always","No, not required","Only for halogens","Only if 6 carbons"],ans:1,why:"One substituent on a ring needs no number — all ring positions are equivalent until a second group appears."},
+  {type:"obj",q:"Pyrolysis (thermal cracking) of alkanes occurs at what temperature range?",opts:["100–200°C","400–600°C","800–1000°C","20–25°C"],ans:1,why:"Pyrolysis/cracking = heat alkanes ~400–600°C with no O₂ → smaller alkanes + alkenes + H₂ (industrial feedstock)."},
+  {type:"obj",q:"In IUPAC, how are halogens named as substituents?",opts:["fluoride, chloride, bromide","fluoro, chloro, bromo, iodo","halogeno-","haloalkane-"],ans:1,why:"As substituents: fluoro-, chloro-, bromo-, iodo- (not fluoride/chloride as the name)."},
+  {type:"obj",q:"Which alkene has the HIGHEST thermodynamic stability?",opts:["Monosubstituted","Disubstituted (cis)","Trisubstituted","Tetrasubstituted"],ans:3,why:"More alkyl groups on the C=C = more stable. Tetrasubstituted > tri > di (trans > cis) > mono > ethene."},
+  {type:"obj",q:"What heat of hydrogenation value indicates a MORE stable alkene?",opts:["Higher heat released","Lower heat released","Zero heat released","Negative pressure"],ans:1,why:"More stable alkene releases LESS heat on hydrogenation. Lower heat released = more stable starting alkene."},
+  {type:"obj",q:"What is the common name for 2-methyl-1,3-butadiene?",opts:["Vinyl chloride","Isoprene","Acetylene","Ethylene"],ans:1,why:"2-methyl-1,3-butadiene’s common name is isoprene — building block of natural rubber/terpenes."},
+  {type:"obj",q:"What is the common name for ethene?",opts:["Acetylene","Ethylene","Propylene","Vinyl"],ans:1,why:"Ethene (IUPAC) = ethylene (common). Ethyne = acetylene."},
+  {type:"obj",q:"What is the IUPAC ethenyl group commonly called?",opts:["Allyl","Vinyl","Phenyl","Benzyl"],ans:1,why:"The ethenyl group CH₂=CH– is commonly called vinyl."},
+  {type:"obj",q:"The group CH₂=CHCH₂– is IUPAC prop-2-en-1-yl. What is its common name?",opts:["Vinyl","Allyl","Isopropyl","Isobutyl"],ans:1,why:"CH₂=CHCH₂– common name = allyl (IUPAC prop-2-en-1-yl)."},
+  {type:"obj",q:"Formal charge formula is:",opts:["Valence e⁻ − lone pair e⁻ − ½(bonding e⁻)","Valence e⁻ + bonding e⁻","Lone pair e⁻ − ½(valence e⁻)","Bonds − lone pairs"],ans:0,why:"Formal charge = valence e⁻ − lone-pair e⁻ − ½(bonding e⁻). Sum of FCs must equal overall charge."},
+  {type:"obj",q:"When numbering a carbon chain with both a C=C bond and substituents, which takes priority for lowest number?",opts:["Substituents","The C=C double bond","Halogens","Alkyl groups"],ans:1,why:"Give the double bond the lowest locant first — C=C beats alkyl/halogen substituents for numbering priority."},
+  {type:"obj",q:"In structural formulas, which hydrogens MUST be drawn explicitly?",opts:["Hydrogens on carbons","Hydrogens on heteroatoms (e.g. –OH, –NH)","Hydrogens on methyl groups","All hydrogens"],ans:1,why:"In skeletal structures only C–H is hidden. Draw H on heteroatoms (–OH, –NH) explicitly."},
+
+  // Sub-Objective (Exact Naming & Reaction Prediction Drills)
+  {type:"sub",q:"Type the IUPAC name for a 7-carbon straight-chain alkane with no branches.",ans:"heptane",hint:"7 carbons = hept + ane",why:"The exact answer is “heptane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: 7 carbons = hept + ane."},
+  {type:"sub",q:"Type the IUPAC name: 5-carbon chain, double bond at C1, ethyl group at C2.",ans:"2-ethyl-1-pentene",hint:"2-ethyl + 1-pentene",why:"The exact answer is “2-ethyl-1-pentene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: 2-ethyl + 1-pentene."},
+  {type:"sub",q:"Type the IUPAC name: 4-carbon chain, double bonds at C1 and C3, methyl at C2.",ans:"2-methyl-1,3-butadiene",hint:"Also known as isoprene",why:"The exact answer is “2-methyl-1,3-butadiene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Also known as isoprene."},
+  {type:"sub",q:"Type the IUPAC name: 6-carbon ring with one methyl substituent.",ans:"methylcyclohexane",hint:"Single substituent on ring needs no number",why:"The exact answer is “methylcyclohexane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Single substituent on ring needs no number."},
+  {type:"sub",q:"Type the IUPAC name: 8C chain + methyl@C2 + ethyl@C5 + methyl@C6.",ans:"5-ethyl-2,6-dimethyloctane",hint:"Alphabetical: ethyl before dimethyl",why:"The exact answer is “5-ethyl-2,6-dimethyloctane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Alphabetical: ethyl before dimethyl."},
+  {type:"sub",q:"Type the IUPAC name: 7C chain + Cl at C2 + methyl at C5.",ans:"2-chloro-5-methylheptane",hint:"chloro before methyl",why:"The exact answer is “2-chloro-5-methylheptane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: chloro before methyl."},
+  {type:"sub",q:"Type the IUPAC name: 6C chain + double bond at C2.",ans:"2-hexene",alts:["hex-2-ene"],hint:"6 carbons + double bond at C2",why:"The exact answer is “2-hexene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: 6 carbons + double bond at C2."},
+  {type:"sub",q:"Type the IUPAC name for the substituent CH₃CH₂–",ans:"ethyl",hint:"Ethane minus H",why:"The exact answer is “ethyl”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Ethane minus H."},
+  {type:"sub",q:"Type the IUPAC name for acetylene (HC≡CH).",ans:"ethyne",hint:"2 carbons + triple bond",why:"The exact answer is “ethyne”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: 2 carbons + triple bond."},
+  {type:"sub",q:"Type the IUPAC name: 3-carbon chain with a C≡C triple bond.",ans:"propyne",hint:"3 carbons + yne",why:"The exact answer is “propyne”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: 3 carbons + yne."},
+  {type:"sub",q:"Type the IUPAC name: 4-carbon chain with a C≡C triple bond at C1.",ans:"1-butyne",alts:["but-1-yne"],hint:"but-1-yne or 1-butyne",why:"The exact answer is “1-butyne”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: but-1-yne or 1-butyne."},
+  {type:"sub",q:"Type the IUPAC name: cyclopentane + ethyl@1 + methyl@3.",ans:"1-ethyl-3-methylcyclopentane",hint:"ethyl gets C1 alphabetically",why:"The exact answer is “1-ethyl-3-methylcyclopentane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: ethyl gets C1 alphabetically."},
+  {type:"sub",q:"Type the IUPAC name: 2-carbon chain with a C=C double bond.",ans:"ethene",hint:"Ethylene = ethene",why:"The exact answer is “ethene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Ethylene = ethene."},
+  {type:"sub",q:"Type the IUPAC name: 3-carbon chain with a C=C double bond.",ans:"propene",hint:"Propylene = propene",why:"The exact answer is “propene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: Propylene = propene."},
+  {type:"sub",q:"Predict the inorganic byproduct: CH₄ + Cl₂ / UV light.",ans:"hcl",alts:["hydrogen chloride"],hint:"HCl",why:"The exact answer is “hcl”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Predict carbon product: CH₄ + Cl₂ / UV light.",ans:"chloromethane",alts:["ch3cl","methyl chloride"],hint:"CH₃Cl / chloromethane",why:"The exact answer is “chloromethane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: CH₃Cl / chloromethane."},
+  {type:"sub",q:"Type IUPAC: 5C straight alkane.",ans:"pentane",hint:"pent + ane",why:"The exact answer is “pentane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: pent + ane."},
+  {type:"sub",q:"Type IUPAC: 6C straight alkane.",ans:"hexane",hint:"hex + ane",why:"The exact answer is “hexane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: hex + ane."},
+  {type:"sub",q:"Type IUPAC: 8C straight alkane.",ans:"octane",hint:"oct + ane",why:"The exact answer is “octane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: oct + ane."},
+  {type:"sub",q:"Type IUPAC: 4C straight alkane.",ans:"butane",hint:"but + ane",why:"The exact answer is “butane”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: but + ane."},
+  {type:"sub",q:"Type name for (CH₃)₂CH– group.",ans:"isopropyl",alts:["1-methylethyl"],hint:"isopropyl",why:"The exact answer is “isopropyl”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Type name for (CH₃)₃C– group.",ans:"tert-butyl",alts:["t-butyl","tertiary-butyl","1,1-dimethylethyl"],hint:"tert-butyl",why:"(CH₃)₃C– is tert-butyl (t-Bu): central C bonded to three methyls."},
+  {type:"sub",q:"Type IUPAC: 5C chain, methyl branch on middle carbon.",ans:"3-methylpentane",hint:"3-methylpentane",why:"The exact answer is “3-methylpentane”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Type common name of ethene.",ans:"ethylene",hint:"ethylene",why:"The exact answer is “ethylene”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Type common name of ethyne.",ans:"acetylene",hint:"acetylene",why:"The exact answer is “acetylene”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Type common name of 2-methyl-1,3-butadiene.",ans:"isoprene",hint:"isoprene",why:"2-methyl-1,3-butadiene’s common name is isoprene — building block of natural rubber/terpenes."},
+  {type:"sub",q:"Type the 3 free-radical stages in order (use →).",ans:"initiation → propagation → termination",alts:["initiation,propagation,termination","initiation propagation termination"],hint:"Initiation → Propagation → Termination",why:"The exact answer is “initiation → propagation → termination”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Combustion products of complete alkane burn?",ans:"co2 + h2o",alts:["carbon dioxide and water","co2 and h2o","co2+h2o"],hint:"CO₂ + H₂O (+ heat)",why:"The exact answer is “co2 + h2o”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: CO₂ + H₂O (+ heat)."},
+  {type:"sub",q:"Pyrolysis temperature range (°C) for alkanes?",ans:"400-600",alts:["400–600","400 to 600"],hint:"400–600°C",why:"Pyrolysis/cracking = heat alkanes ~400–600°C with no O₂ → smaller alkanes + alkenes + H₂ (industrial feedstock)."},
+  {type:"sub",q:"Type suffix for triple bond compounds.",ans:"yne",alts:["-yne"],hint:"-yne",why:"The exact answer is “yne”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: -yne."},
+  {type:"sub",q:"Type suffix for double bond compounds.",ans:"ene",alts:["-ene"],hint:"-ene",why:"The exact answer is “ene”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: -ene."},
+  {type:"sub",q:"Type formal charge formula words: valence minus lone pairs minus half bonding.",ans:"valence - lone pair - 1/2 bonding",alts:["valence electrons - lone pair electrons - 1/2 bonding electrons"],hint:"FC = valence − LP − ½(bonding e⁻)",why:"Formal charge = valence e⁻ − lone-pair e⁻ − ½(bonding e⁻). Sum of FCs must equal overall charge. Tip: FC = valence − LP − ½(bonding e⁻)."},
+  {type:"sub",q:"Type IUPAC: 6-ring with TWO methyls separated by one carbon (1,3).",ans:"1,3-dimethylcyclohexane",hint:"1,3-dimethylcyclohexane",why:"The exact answer is “1,3-dimethylcyclohexane”. Type it cleanly — for organic names, hyphens/commas/spelling all count."},
+  {type:"sub",q:"Type halogen substituent names order F Cl Br I as prefixes.",ans:"fluoro chloro bromo iodo",alts:["fluoro, chloro, bromo, iodo"],hint:"fluoro-, chloro-, bromo-, iodo-",why:"The exact answer is “fluoro chloro bromo iodo”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: fluoro-, chloro-, bromo-, iodo-."},
+  {type:"sub",q:"Type IUPAC vinyl group modern name.",ans:"ethenyl",alts:["ethenyl group"],hint:"ethenyl (vinyl)",why:"The exact answer is “ethenyl”. Type it cleanly — for organic names, hyphens/commas/spelling all count. Tip: ethenyl (vinyl)."},
+  {type:"obj",q:"Master pattern slots for every organic name:",opts:["Only suffix","PREFIX + LOCANT + PARENT + SUFFIX","Colour + smell","Only molecular weight"],ans:1,why:"Every IUPAC name slots: PREFIX (substituents) + LOCANT (numbers) + PARENT (chain length) + SUFFIX (main function)."},
+  {type:"obj",q:"If two chains tie for longest, pick the one with:",opts:["Fewer substituents","MORE substituents","More hydrogens","Fewer branches always"],ans:1,why:"If two chains have equal length, choose the one with MORE substituents as the parent."},
+  {type:"obj",q:"For alkenes, parent chain MUST:",opts:["Ignore the double bond","Contain the C=C even if a longer chain exists","Always be 6 carbons","Start with halogen"],ans:1,why:"Alkene parent must contain the C=C even if that makes the chain shorter than another path."},
+  {type:"obj",q:"‘iso-’ when alphabetising substituents:",opts:["Is ignored like di-","COUNTS (isopropyl under i)","Is illegal","Only for rings"],ans:1,why:"Ignore di-/tri-/tetra- when alphabetising, but iso- COUNTS (isopropyl sorts under I)."},
+  {type:"obj",q:"Complete combustion of propane (C₃H₈) needs how many O₂ in the balanced equation C₃H₈ + ?O₂ → 3CO₂ + 4H₂O?",opts:["3","4","5","6"],ans:2,why:"Balanced: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Count atoms both sides."},
+  {type:"obj",q:"In free-radical halogenation, light causes:",opts:["Heterolytic water split","Homolytic cleavage of X₂ into radicals","Ionic precipitation","Only melting"],ans:1,why:"Light splits X–X so each atom gets one electron (homolysis) → two radicals. That’s initiation."},
+  {type:"obj",q:"Trans alkenes are generally more stable than cis because:",opts:["They are heavier","Less steric strain (groups farther apart)","They have more H always","They are gases"],ans:1,why:"Trans is usually more stable than cis because bulky groups are farther apart → less steric strain."},
+  {type:"obj",q:"CIP priority is based primarily on:",opts:["Alphabetical name","Atomic number (higher = higher priority)","Colour","Smell"],ans:1,why:"CIP priority: higher atomic number atom attached to the double-bond carbon ranks higher (Br > Cl > O > C > H)."},
+  {type:"obj",q:"Carbon always forms how many bonds in stable organic molecules (tetravalent)?",opts:["2","3","4","6"],ans:2,why:"Carbon is tetravalent in ordinary organic molecules: it forms 4 bonds."},
+  {type:"obj",q:"Predicted bonds for oxygen (6 valence e⁻) = 8 − 6 =",opts:["1","2","3","4"],ans:1,why:"Rule of thumb: bonds ≈ 8 − valence e⁻. Oxygen has 6 valence e⁻ → typically 2 bonds + 2 lone pairs."},
+
+  // —— Alcohols & Phenols (from ALCOHOLS & PHENOLS.pdf · Mr. Otabil) ——
+  {type:"obj",q:"An alcohol has an OH group attached to which type of carbon?",opts:["A carbon in a benzene ring only","A saturated (alkyl) carbon","Only a carbonyl carbon","Only a triple-bond carbon"],ans:1,why:"Alcohols: OH on a saturated C (R–OH). Phenols: OH on an aromatic ring carbon (Ar–OH)."},
+  {type:"obj",q:"A phenol has an OH group attached to:",opts:["Any alkyl chain","A carbon in a benzene ring","Only methane","Only a cyclohexane ring"],ans:1,why:"Phenols = OH connected to a carbon of a benzene ring. Parent compound: phenol, C₆H₅OH."},
+  {type:"obj",q:"Classification of alcohols (1°, 2°, 3°) depends on the number of alkyl groups on the:",opts:["Oxygen atom","Carbinol carbon (C bearing the OH)","Farthest methyl group","Benzene ring only"],ans:1,why:"Primary/secondary/tertiary alcohols: count alkyl groups bonded to the carbinol carbon — the C that carries the –OH."},
+  {type:"obj",q:"IUPAC naming of alcohols: the parent chain must contain the OH, and the suffix is:",opts:["-ane","-ene","-ol","-one"],ans:2,why:"Drop the -e of the parent alkane and add -ol (ethanol, propanol). Number so OH gets the lowest locant."},
+  {type:"obj",q:"When both an OH group and a C=C double bond are present, which gets priority for the lower number?",opts:["The double bond always","The –OH group","Whichever is alphabetically first","Neither — random"],ans:1,why:"–OH takes preference over C=C or C≡C for the lower number. Include both features in the name when possible."},
+  {type:"obj",q:"For cyclic alcohols, numbering always starts at:",opts:["The methyl substituent","The carbon bearing the –OH","Any random carbon","The largest substituent only"],ans:1,why:"In cyclic alcohols, the carbon with the OH is C1 — numbering starts there."},
+  {type:"obj",q:"Two hydroxyl groups on a molecule use which IUPAC suffix style?",opts:["-ol only","-diol","-ene","-al"],ans:1,why:"Two OH → -diol; three → -triol. Adjacent 1,2-diols are often called 1,2-glycols. Many OH → polyols."},
+  {type:"obj",q:"Lower alcohols dissolve in water mainly because of:",opts:["Ionic bonds only","Hydrogen bonding with water","Being nonpolar gases","Metallic bonding"],ans:1,why:"Polar O–H forms H-bonds with water. As the alkyl chain grows, solubility falls because the nonpolar part dominates."},
+  {type:"obj",q:"Compared with similar alkanes, alcohols have higher boiling points mainly due to:",opts:["Colour","Intermolecular hydrogen bonding","Being lighter always","Having no oxygen"],ans:1,why:"H-bonding between alcohol molecules holds them together → elevated boiling point vs alkanes of similar mass."},
+  {type:"obj",q:"Why is phenol more acidic than a typical alcohol (e.g. cyclohexanol)?",opts:["Phenol has more carbons","The phenoxide ion is resonance-stabilized into the benzene ring","Alcohols cannot lose H ever","Phenol has no oxygen"],ans:1,why:"Phenoxide ArO⁻ delocalizes the negative charge by resonance into the ring. Alkoxide RO⁻ cannot — so phenols are stronger acids."},
+  {type:"obj",q:"Electron-withdrawing substituents on a phenol make it:",opts:["Less acidic","More acidic","Nonpolar only","Unable to dissolve"],ans:1,why:"E-withdrawing groups stabilize the phenoxide conjugate base → stronger acid. E-donating groups make phenols less acidic."},
+  {type:"obj",q:"The approximate pKₐ of 2,4,6-trinitrophenol is:",opts:["16","10","0.6","14"],ans:2,why:"Ortho/para nitro groups greatly increase phenol acidity. 2,4,6-trinitrophenol pKₐ ≈ 0.6 — a very strong acid for a phenol."},
+  {type:"obj",q:"Acid-catalyzed hydration of alkenes follows which regiochemistry?",opts:["Anti-Markovnikov only","Markovnikov’s rule","No rule","Always 1° alcohols only"],ans:1,why:"H⁺/H₂O addition to C=C is Markovnikov. Primary alcohols (except ethanol) are not generally made this way."},
+  {type:"obj",q:"Hydroboration–oxidation of an alkene gives net addition of water that is:",opts:["Markovnikov","Anti-Markovnikov","No addition","Only free-radical"],ans:1,why:"B₂H₆ then alkaline H₂O₂ → anti-Markovnikov hydration of the alkene."},
+  {type:"obj",q:"Lucas reagent is concentrated HCl plus which catalyst?",opts:["NaOH","ZnCl₂","FeCl₃ only","Pt metal"],ans:1,why:"Lucas test: alcohol + conc. HCl + ZnCl₂ at room temperature. Cloudiness = alkyl chloride forming (insoluble)."},
+  {type:"obj",q:"In the Lucas test, which class of alcohol reacts almost immediately?",opts:["Primary","Secondary","Tertiary","None of them"],ans:2,why:"3° alcohols → almost immediate cloudiness. 2° ~5 minutes. 1° — no reaction under Lucas conditions."},
+  {type:"obj",q:"Acid-catalyzed dehydration of alcohols to alkenes is easiest for:",opts:["Primary alcohols","Secondary alcohols","Tertiary alcohols","Methanol only"],ans:2,why:"Reactivity: 3° >> 2° > 1° (carbocation intermediate). 3° dehydrate readily; 1° need very harsh conditions."},
+  {type:"obj",q:"Oxidation of a secondary alcohol typically yields a:",opts:["Carboxylic acid only","Ketone","Alkane","Alkyne"],ans:1,why:"2° alcohols oxidize to ketones (e.g. Na₂Cr₂O₇). 1° → aldehyde (PCC) or carboxylic acid (strong oxidants)."},
+  {type:"obj",q:"Which reagent selectively oxidizes a primary alcohol to an aldehyde (not carboxylic acid)?",opts:["Hot KMnO₄ always","PCC (pyridinium chlorochromate) in CH₂Cl₂","Concentrated HCl only","NaBH₄ only"],ans:1,why:"PCC in dichloromethane stops at the aldehyde. Stronger oxidants (KMnO₄, dichromate) often go to carboxylic acid."},
+  {type:"obj",q:"Conversion of 1° alcohols to alkyl chlorides often uses SOCl₂ because they are:",opts:["Always gases","Resistant to simple HX compared with 3° alcohols","More acidic than phenols always","Unable to form C–O bonds"],ans:1,why:"3° alcohols react readily with HCl/HBr. 1° (and many 2°) need SOCl₂ or PBr₃ (SN2-type conversion)."},
+  {type:"obj",q:"Alcohols can act as weak bases and be protonated by strong acids to give:",opts:["Carbanions","Oxonium ions ROH₂⁺","Only free radicals","Alkynes"],ans:1,why:"Weak Brønsted bases: ROH + H⁺ → ROH₂⁺ (oxonium ion). They are also weakly acidic → RO⁻ or ArO⁻ + H₃O⁺."},
+  {type:"obj",q:"As the carbon chain of an alcohol gets longer, water solubility generally:",opts:["Increases forever","Decreases","Stays identical always","Becomes ionic"],ans:1,why:"Longer nonpolar alkyl portion dominates; H-bonding of one OH is not enough → solubility in water decreases."},
+
+  {type:"sub",q:"Type the IUPAC name for CH₃OH.",ans:"methanol",alts:["methyl alcohol"],hint:"1C + ol",why:"CH₃OH = methanol (common: methyl alcohol)."},
+  {type:"sub",q:"Type the IUPAC name for CH₃CH₂OH.",ans:"ethanol",alts:["ethyl alcohol"],hint:"2C + ol",why:"CH₃CH₂OH = ethanol (common: ethyl alcohol)."},
+  {type:"sub",q:"Type the IUPAC suffix used for alcohols (letters only, no dash).",ans:"ol",alts:["-ol"],hint:"-ol",why:"IUPAC alcohols end in -ol (drop -e of alkane + ol)."},
+  {type:"sub",q:"Type the class of alcohol with THREE alkyl groups on the carbinol carbon (word or 3°).",ans:"tertiary",alts:["3°","3","tertiary alcohol"],hint:"tertiary / 3°",why:"3 alkyl groups on carbinol C → tertiary (3°) alcohol."},
+  {type:"sub",q:"Type the class of alcohol with ONE alkyl group on the carbinol carbon.",ans:"primary",alts:["1°","1","primary alcohol"],hint:"primary / 1°",why:"1 alkyl group on carbinol C → primary (1°) alcohol R–CH₂OH."},
+  {type:"sub",q:"Lucas test: type the catalyst formula mixed with conc. HCl.",ans:"zncl2",alts:["ZnCl₂","zinc chloride","zncl₂"],hint:"ZnCl₂",why:"Lucas reagent = conc. HCl + ZnCl₂."},
+  {type:"sub",q:"Type the product functional group when a 2° alcohol is oxidized.",ans:"ketone",alts:["a ketone","ketones"],hint:"ketone",why:"Secondary alcohols oxidize to ketones."},
+  {type:"sub",q:"Type the selective reagent abbreviation that oxidizes 1° alcohols to aldehydes.",ans:"pcc",alts:["pyridinium chlorochromate"],hint:"PCC",why:"PCC (pyridinium chlorochromate) in CH₂Cl₂ → aldehyde from 1° alcohol."},
+  {type:"sub",q:"Type the regiochemistry word for acid-catalyzed alkene hydration (Markovnikov or anti-Markovnikov).",ans:"markovnikov",alts:["markownikov","markovnikov's rule"],hint:"Markovnikov",why:"Acid hydration of alkenes follows Markovnikov’s rule."},
+  {type:"sub",q:"Type the regiochemistry of hydroboration–oxidation (one word: anti-Markovnikov).",ans:"anti-markovnikov",alts:["antimarkovnikov","anti markovnikov","anti-markownikov"],hint:"anti-Markovnikov",why:"Hydroboration–oxidation gives anti-Markovnikov addition of water."},
+  {type:"sub",q:"Type the ion name for ArO⁻ from a phenol.",ans:"phenoxide",alts:["phenoxide ion","aryloxide"],hint:"phenoxide",why:"Phenol loses H⁺ → phenoxide ion ArO⁻ (resonance-stabilized)."},
+  {type:"sub",q:"Type the ion name for RO⁻ from an alcohol.",ans:"alkoxide",alts:["alkoxide ion"],hint:"alkoxide",why:"Alcohol loses H⁺ → alkoxide ion RO⁻."},
+  {type:"sub",q:"Type IUPAC name: 3-carbon chain with OH on the middle carbon.",ans:"2-propanol",alts:["propan-2-ol","isopropanol","isopropyl alcohol"],hint:"2-propanol / propan-2-ol",why:"Secondary C₃ alcohol = 2-propanol (propan-2-ol); common: isopropyl alcohol."},
+  {type:"sub",q:"Type the parent name for C₆H₅OH (simplest ArOH).",ans:"phenol",alts:["phenyl alcohol"],hint:"phenol",why:"C₆H₅OH is phenol — parent of the phenol class."},
+  {type:"sub",q:"In Lucas test, primary alcohols: react or no reaction?",ans:"no reaction",alts:["none","do not react","no react","nr"],hint:"no reaction",why:"1° alcohols do not react under Lucas conditions (room temp HCl/ZnCl₂)."},
+];
+
+initFlashcards(FC);
+initQuiz(QUIZ, {mode:'practice', subjectId:'organic_chemistry'});
+</script>
+</body>
+</html>
+
